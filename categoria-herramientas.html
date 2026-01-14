@@ -1,0 +1,885 @@
+<!doctype html>
+<html lang="es">
+<head>
+    <title>Herramientas - AutoGadget</title>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no" />
+    <meta name="description" content="Herramientas profesionales para mecánica automotriz. Encuentra la mejor selección en AutoGadget">
+    <!-- Bootstrap CSS v5.2.1 -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-T3c6CoIi6uLrA9TneNEoa7RxnatzjcDSCmG1MXxSR1GAsXEV/Dwwykc2MPK8M2HN" crossorigin="anonymous" />
+    <!-- Font Awesome 6 -->
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet">
+    <!-- Bootstrap Icons -->
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.1/font/bootstrap-icons.css">
+    <link rel="stylesheet" href="styles.css">
+</head>
+
+<body>
+    <!-- Header -->
+    <header class="sticky-top">
+        <nav class="navbar navbar-expand-lg navbar-dark" style="background: linear-gradient(to right, var(--primary-dark), var(--primary-blue));">
+            <div class="container-fluid">
+                <button class="navbar-toggler" type="button" 
+                        data-bs-toggle="collapse" 
+                        data-bs-target="#navbarAuto" 
+                        aria-controls="navbarAuto" 
+                        aria-expanded="false"   
+                        aria-label="Toggle navigation">
+                    <span class="navbar-toggler-icon"></span>
+                </button>
+
+                <div class="collapse navbar-collapse" id="navbarAuto">
+                    <ul class="navbar-nav me-auto mb-2 mb-lg-0">
+                        <li class="nav-item"><a class="nav-link" href="index.html">Inicio</a></li>
+                        <li class="nav-item"><a class="nav-link" href="productos.html">Productos</a></li>
+                        <li class="nav-item"><a class="nav-link active" href="categorias.html">Categorías</a></li>
+                        <li class="nav-item"><a class="nav-link" href="marcas.html">Marcas</a></li>
+                        <li class="nav-item"><a class="nav-link" href="contacto.html">Contacto</a></li>
+                    </ul>
+
+                    <!--Barra de busqueda-->
+                    <form class="navbar-search-form d-flex" role="search">
+                        <input class="form-control me-2" type="search" placeholder="Buscar electrónicos, pantallas, audio..." aria-label="Buscar">
+                        <button class="btn btn-outline-warning" type="submit">
+                            <i class="fas fa-search"></i>
+                        </button>
+                    </form>
+
+                    <!-- Icono  -->
+                    <div class="navbar-icons-container">
+                        <a href="carrito.html" class="cart-btn-header position-relative text-decoration-none">
+                            <i class="fas fa-shopping-cart"></i>
+                            <span class="cart-badge-header" id="cart-count-header">0</span>
+                        </a>
+                        
+                        <div class="hover-modal-container position-relative">
+                            <button class="register-btn-header" id="registroHoverBtn">
+                                <i class="fas fa-user me-2"></i>Registrarse
+                            </button>
+                            
+                            <!-- Modal flotante -->
+                            <div class="hover-modal" id="hoverModal">
+                                <div class="hover-modal-arrow"></div>
+                                <div class="modal-content border-0 shadow">
+                                    <div class="modal-header text-white" style="background: linear-gradient(to right, var(--primary-dark), var(--primary-blue));">
+                                        <h5 class="modal-title">Iniciar sesión</h5>
+                                        <button type="button" class="btn-close btn-close-white" id="closeHoverModal">
+                                            &times;
+                                        </button>
+                                    </div>
+                                    <div class="modal-body">
+                                        <p><a href="registro.html" class="text-decoration-none" style="color: var(--accent-gold); font-weight: 600;">Crear una cuenta</a></p>
+                                        <form id="loginForm">
+                                            <div class="mb-3">
+                                                <label for="usuario" class="form-label" style="color: var(--primary-dark); font-weight: 600;">Usuario o correo *</label>
+                                                <input type="text" class="form-control" id="usuario" placeholder="ejemplo@email.com" required>
+                                            </div>
+                                            <div class="mb-3">
+                                                <label for="clave" class="form-label" style="color: var(--primary-dark); font-weight: 600;">Contraseña *</label>
+                                                <div class="input-group">
+                                                    <input type="password" class="form-control" id="clave" required>
+                                                    <button class="btn btn-outline-secondary" type="button" id="togglePassword">
+                                                        <i class="bi bi-eye"></i>
+                                                    </button>
+                                                </div>
+                                            </div>
+                                            <div class="form-check mb-3">
+                                                <input class="form-check-input" type="checkbox" id="recordarme">
+                                                <label class="form-check-label" for="recordarme" style="color: var(--dark-gray);">Acuérdate de mí</label>
+                                            </div>
+                                            <button type="submit" class="btn btn-primary w-100">ACCESO</button>
+                                            <div class="mt-3 text-center">
+                                                <a href="recuperar-password.html" class="text-decoration-none" style="color: var(--accent-gold);">¿Perdiste tu contraseña?</a>
+                                            </div>
+                                        </form>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </nav>
+    </header>
+
+    <main>
+        <!-- Hero Banner -->
+        <section class="category-hero">
+            <div class="container">         
+                <i class="fas fa-tools fa-3x mb-4" style="color: var(--accent-gold);"></i>
+                <h1>Herramientas Profesionales</h1>
+                <p>Descubre nuestra amplia gama de herramientas de alta calidad para mecánica automotriz. Desde kits básicos hasta equipos especializados para talleres profesionales.</p>
+                <a href="#productos" class="btn btn-warning btn-lg btn-custom">
+                    <i class="fas fa-tools me-2"></i> Ver Productos <i class="fas fa-arrow-down ms-2"></i>
+                </a>
+            </div>
+        </section>
+
+        <!-- Productos de Herramientas -->
+        <section id="productos" class="py-5">
+            <div class="container">
+                <h2 class="section-title center">Nuestras Herramientas</h2>
+                <p class="text-center mb-5" style="color: var(--dark-gray); max-width: 800px; margin: 0 auto 40px;">Selecciona las herramientas ideales para tu taller o para uso personal. Calidad profesional garantizada.</p>
+                
+                <div class="row">
+                    <!-- Filtros -->
+                    <div class="col-lg-3 mb-4">
+                        <div class="category-filters">
+                            <h4>Filtrar por:</h4>
+            
+                            <div class="filter-group">
+                                <h5>Tipo de Herramienta</h5>
+                                <div class="filter-option">
+                                    <input type="checkbox" id="kit-herramientas" checked>
+                                    <label for="kit-herramientas">Kits de Herramientas</label>
+                                </div>
+                                <div class="filter-option">
+                                    <input type="checkbox" id="llaves">
+                                    <label for="llaves">Llaves</label>
+                                </div>
+                                <div class="filter-option">
+                                    <input type="checkbox" id="destornilladores">
+                                    <label for="destornilladores">Destornilladores</label>
+                                </div>
+                                <div class="filter-option">
+                                    <input type="checkbox" id="alicates">
+                                    <label for="alicates">Alicates</label>
+                                </div>
+                                <div class="filter-option">
+                                    <input type="checkbox" id="herramientas-electricas">
+                                    <label for="herramientas-electricas">Herramientas Eléctricas</label>
+                                </div>
+                                <div class="filter-option">
+                                    <input type="checkbox" id="equipo-medicion">
+                                    <label for="equipo-medicion">Equipo de Medición</label>
+                                </div>
+                            </div>
+                            
+                            <div class="filter-group">
+                                <h5>Material</h5>
+                                <div class="filter-option">
+                                    <input type="checkbox" id="acero-cromo">
+                                    <label for="acero-cromo">Acero al Cromo</label>
+                                </div>
+                                <div class="filter-option">
+                                    <input type="checkbox" id="acero-inoxidable">
+                                    <label for="acero-inoxidable">Acero Inoxidable</label>
+                                </div>
+                                <div class="filter-option">
+                                    <input type="checkbox" id="acero-vanadio">
+                                    <label for="acero-vanadio">Acero al Vanadio</label>
+                                </div>
+                            </div>
+                            
+                            <div class="filter-group">
+                                <h5>Uso</h5>
+                                <div class="filter-option">
+                                    <input type="checkbox" id="uso-profesional">
+                                    <label for="uso-profesional">Profesional</label>
+                                </div>
+                                <div class="filter-option">
+                                    <input type="checkbox" id="uso-hogar">
+                                    <label for="uso-hogar">Hogar</label>
+                                </div>
+                                <div class="filter-option">
+                                    <input type="checkbox" id="uso-taller">
+                                    <label for="uso-taller">Taller</label>
+                                </div>
+                            </div>
+                            
+                            <button class="btn btn-warning w-100 mt-3" id="aplicarFiltros">
+                                <i class="fas fa-filter me-2"></i>Aplicar Filtros
+                            </button>
+                            <button class="btn btn-outline-secondary w-100 mt-2" id="limpiarFiltros">
+                                Limpiar Filtros
+                            </button>
+                        </div>
+                    </div>
+                    
+                    <!-- Lista de Productos -->
+                    <div class="col-lg-9">
+                        <div class="row g-4">
+                            <!-- Producto 1 -->
+                            <div class="col-md-4">
+                                <div class="product-card card h-100">
+                                    <div class="product-img-container">
+                                        <span class="product-badge badge-popular">Popular</span>
+                                        <img src="Kit de Herramientas 150 Piezas" 
+                                             class="product-img" alt="Kit de Herramientas 150 piezas">
+                                    </div>
+                                    <div class="card-body d-flex flex-column">
+                                        <h5 class="card-title">Kit de Herramientas 150 Piezas</h5>
+                                        <p class="card-text flex-grow-1">Set completo profesional con llaves, destornilladores y accesorios. Ideal para taller.</p>
+                                        <div class="tool-features">
+                                            <span class="tool-feature">150 piezas</span>
+                                            <span class="tool-feature">Acero Cr-V</span>
+                                            <span class="tool-feature">Maletín</span>
+                                        </div>
+                                        <div class="d-flex justify-content-between align-items-center mt-auto pt-2">
+                                            <span class="h4 text-warning">$89.99</span>
+                                            <button class="btn btn-outline-warning agregar-carrito" data-id="21" data-nombre="Kit de Herramientas 150 Piezas" data-precio="89.99">
+                                                <i class="fas fa-cart-plus"></i> Agregar
+                                            </button>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                            
+                            <!-- Producto 2 -->
+                            <div class="col-md-4">
+                                <div class="product-card card h-100">
+                                    <div class="product-img-container">
+                                        <span class="product-badge badge-sale">Oferta</span>
+                                        <img src="Llave de Impacto 12" 
+                                             class="product-img" alt="Llave de Impacto">
+                                    </div>
+                                    <div class="card-body d-flex flex-column">
+                                        <h5 class="card-title">Llave de Impacto 1/2"</h5>
+                                        <p class="card-text flex-grow-1">Llave de impacto eléctrica profesional, 650 Nm de torque. Incluye maletín y accesorios.</p>
+                                        <div class="tool-features">
+                                            <span class="tool-feature">650 Nm</span>
+                                            <span class="tool-feature">Batería Li-ion</span>
+                                            <span class="tool-feature">Vel variable</span>
+                                        </div>
+                                        <div class="d-flex justify-content-between align-items-center mt-auto pt-2">
+                                            <span class="h4 text-warning">$159.99 <small class="text-muted text-decoration-line-through">$189.99</small></span>
+                                            <button class="btn btn-outline-warning agregar-carrito" data-id="22" data-nombre="Llave de Impacto 1/2''" data-precio="159.99">
+                                                <i class="fas fa-cart-plus"></i> Agregar
+                                            </button>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                            
+                            <!-- Producto 3 -->
+                            <div class="col-md-4">
+                                <div class="product-card card h-100">
+                                    <div class="product-img-container">
+                                        <span class="product-badge badge-professional">Pro</span>
+                                        <img src="Juego de Llaves Tubulares" 
+                                             class="product-img" alt="Juego de Llaves Tubulares">
+                                    </div>
+                                    <div class="card-body d-flex flex-column">
+                                        <h5 class="card-title">Juego de Llaves Tubulares</h5>
+                                        <p class="card-text flex-grow-1">Set de 24 piezas de 6 a 24 mm. Acero al cromo vanadio, tratamiento térmico.</p>
+                                        <div class="tool-features">
+                                            <span class="tool-feature">24 piezas</span>
+                                            <span class="tool-feature">6-24mm</span>
+                                            <span class="tool-feature">Cr-V</span>
+                                        </div>
+                                        <div class="d-flex justify-content-between align-items-center mt-auto pt-2">
+                                            <span class="h4 text-warning">$45.99</span>
+                                            <button class="btn btn-outline-warning agregar-carrito" data-id="23" data-nombre="Juego de Llaves Tubulares" data-precio="45.99">
+                                                <i class="fas fa-cart-plus"></i> Agregar
+                                            </button>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                            
+                            <!-- Producto 4 -->
+                            <div class="col-md-4">
+                                <div class="product-card card h-100">
+                                    <div class="product-img-container">
+                                        <span class="product-badge badge-new">Nuevo</span>
+                                        <img src="Multímetro Digital Profesional" 
+                                             class="product-img" alt="Multímetro Digital">
+                                    </div>
+                                    <div class="card-body d-flex flex-column">
+                                        <h5 class="card-title">Multímetro Digital Profesional</h5>
+                                        <p class="card-text flex-grow-1">Multímetro con pantalla LCD, medición de voltaje, corriente, resistencia y continuidad.</p>
+                                        <div class="tool-features">
+                                            <span class="tool-feature">Auto-ranging</span>
+                                            <span class="tool-feature">True RMS</span>
+                                            <span class="tool-feature">CAT III</span>
+                                        </div>
+                                        <div class="d-flex justify-content-between align-items-center mt-auto pt-2">
+                                            <span class="h4 text-warning">$39.99</span>
+                                            <button class="btn btn-outline-warning agregar-carrito" data-id="24" data-nombre="Multímetro Digital Profesional" data-precio="39.99">
+                                                <i class="fas fa-cart-plus"></i> Agregar
+                                            </button>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                            
+                            <!-- Producto 5 -->
+                            <div class="col-md-4">
+                                <div class="product-card card h-100">
+                                    <div class="product-img-container">
+                                        <span class="product-badge badge-popular">Popular</span>
+                                        <img src="Gato Hidráulico 3 Toneladas" 
+                                             class="product-img" alt="Gato Hidráulico">
+                                    </div>
+                                    <div class="card-body d-flex flex-column">
+                                        <h5 class="card-title">Gato Hidráulico 3 Toneladas</h5>
+                                        <p class="card-text flex-grow-1">Gato de botella profesional, capacidad de 3 toneladas, altura mínima 135mm, máxima 385mm.</p>
+                                        <div class="tool-features">
+                                            <span class="tool-feature">3 Ton</span>
+                                            <span class="tool-feature">Hidráulico</span>
+                                            <span class="tool-feature">Seguro</span>
+                                        </div>
+                                        <div class="d-flex justify-content-between align-items-center mt-auto pt-2">
+                                            <span class="h4 text-warning">$64.99</span>
+                                            <button class="btn btn-outline-warning agregar-carrito" data-id="25" data-nombre="Gato Hidráulico 3 Toneladas" data-precio="64.99">
+                                                <i class="fas fa-cart-plus"></i> Agregar
+                                            </button>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                            
+                            <!-- Producto 6 -->
+                            <div class="col-md-4">
+                                <div class="product-card card h-100">
+                                    <div class="product-img-container">
+                                        <img src="Set de Destornilladores Profesionales" 
+                                             class="product-img" alt="Set de Destornilladores">
+                                    </div>
+                                    <div class="card-body d-flex flex-column">
+                                        <h5 class="card-title">Set de Destornilladores Profesionales</h5>
+                                        <p class="card-text flex-grow-1">32 piezas con mangos antideslizantes, puntas magnéticas y estuche organizador.</p>
+                                        <div class="tool-features">
+                                            <span class="tool-feature">32 piezas</span>
+                                            <span class="tool-feature">Magnético</span>
+                                            <span class="tool-feature">Antideslizante</span>
+                                        </div>
+                                        <div class="d-flex justify-content-between align-items-center mt-auto pt-2">
+                                            <span class="h4 text-warning">$28.99</span>
+                                            <button class="btn btn-outline-warning agregar-carrito" data-id="26" data-nombre="Set de Destornilladores Profesionales" data-precio="28.99">
+                                                <i class="fas fa-cart-plus"></i> Agregar
+                                            </button>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Información sobre Herramientas -->
+        <section class="py-5" style="background-color: var(--light-gray);">
+            <div class="container">
+                <h2 class="section-title center">Todo sobre Herramientas</h2>
+                <p class="text-center mb-5" style="color: var(--dark-gray); max-width: 800px; margin: 0 auto 40px;">Conoce más sobre los diferentes tipos de herramientas y cómo elegir las adecuadas para tus necesidades.</p>
+                
+                <div class="row g-4">
+                    <div class="col-md-4">
+                        <div class="info-card">
+                            <div class="info-icon">
+                                <i class="fas fa-tools"></i>
+                            </div>
+                            <h4>Materiales de Calidad</h4>
+                            <p>Las herramientas profesionales están fabricadas en acero al cromo vanadio (Cr-V) que ofrece mayor resistencia y durabilidad que el acero común.</p>
+                        </div>
+                    </div>
+                    
+                    <div class="col-md-4">
+                        <div class="info-card">
+                            <div class="info-icon">
+                                <i class="fas fa-screwdriver"></i>
+                            </div>
+                            <h4>Tipos de Herramientas</h4>
+                            <p>Existen herramientas manuales (llaves, destornilladores), eléctricas (taladros, llaves de impacto) y de medición (multímetros, calibradores).</p>
+                        </div>
+                    </div>
+                    
+                    <div class="col-md-4">
+                        <div class="info-card">
+                            <div class="info-icon">
+                                <i class="fas fa-award"></i>
+                            </div>
+                            <h4>Garantía y Calidad</h4>
+                            <p>Todas nuestras herramientas cuentan con garantía del fabricante. Las herramientas profesionales tienen mayor vida útil y resistencia.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+
+
+        <!-- Contacto  -->
+        <section class="py-5" style="background-color: var(--light-gray);">
+            <div class="container">
+                <div class="row align-items-center">
+                    <div class="col-lg-8">
+                        <h3 class="mb-3" style="color: var(--primary-blue);">¿Necesitas asesoría sobre herramientas?</h3>
+                        <p style="color: var(--dark-gray);">Nuestros expertos están listos para ayudarte a seleccionar las herramientas ideales para tu taller o necesidades personales. Contáctanos para recibir recomendaciones personalizadas.</p>
+                    </div>
+                    <div class="col-lg-4 text-lg-end">
+                        <a href="contacto.html" class="btn btn-warning btn-lg">
+                            <i class="fas fa-headset me-2"></i> Contactar Asesor
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- Footer  -->
+    <footer class="footer text-white py-5">
+        <div class="container">
+            <div class="row g-4">
+                <div class="col-lg-4 mb-4">
+                    <h4 class="mb-4">AutoGadget</h4>
+                    <p class="mb-4">Tu tienda de confianza para autopartes y accesorios automotrices. Calidad garantizada y servicio profesional desde 2010.</p>
+                    <div class="social-links mt-3">
+                        <a href="https://www.facebook.com" class="me-2"><i class="fab fa-facebook-f"></i></a>
+                        <a href="http://twitter.com/" class="me-2"><i class="fab fa-twitter"></i></a>
+                        <a href="https://www.instagram.com/" class="me-2"><i class="fab fa-instagram"></i></a>
+                        <a href="https://www.youtube.com/" class="me-2"><i class="fab fa-youtube"></i></a>
+                    </div>
+                </div>
+                <div class="col-lg-2 col-6 mb-4">
+                    <h5 class="mb-4">Enlaces Rápidos</h5>
+                    <ul class="list-unstyled">
+                        <li class="mb-2"><a href="index.html" class="text-white-50 text-decoration-none">Inicio</a></li>
+                        <li class="mb-2"><a href="productos.html" class="text-white-50 text-decoration-none">Productos</a></li>
+                        <li class="mb-2"><a href="categorias.html" class="text-white-50 text-decoration-none">Categorías</a></li>
+                        <li class="mb-2"><a href="marcas.html" class="text-white-50 text-decoration-none">Marcas</a></li>
+                    </ul>
+                </div>
+                <div class="col-lg-3 col-6 mb-4">
+                    <h5 class="mb-4">Servicios</h5>
+                    <ul class="list-unstyled">
+                        <li class="mb-2"><a href="#" class="text-white-50 text-decoration-none">Garantía</a></li>
+                        <li class="mb-2"><a href="#" class="text-white-50 text-decoration-none">Envíos Express</a></li>
+                        <li class="mb-2"><a href="#" class="text-white-50 text-decoration-none">Devoluciones</a></li>
+                        <li class="mb-2"><a href="#" class="text-white-50 text-decoration-none">Preguntas Frecuentes</a></li>
+                    </ul>
+                </div>
+                <div class="col-lg-3 mb-4">
+                    <h5 class="mb-4">Newsletter</h5>
+                    <p class="mb-3">Suscríbete para recibir ofertas exclusivas y novedades</p>
+                    <form id="newsletterForm">
+                        <div class="input-group mb-3">
+                            <input type="email" class="form-control" placeholder="Tu email" required>
+                            <button class="btn btn-warning" type="submit">
+                                <i class="fas fa-paper-plane"></i>
+                            </button>
+                        </div>
+                    </form>
+                </div>
+            </div>
+            <hr class="my-4 bg-light opacity-25">
+            <div class="row align-items-center">
+                <div class="col-md-6 mb-3 mb-md-0">
+                    <p class="mb-0">&copy; 2024 AutoGadget. Todos los derechos reservados.</p>
+                </div>
+                <div class="col-md-6 text-md-end">
+                    <a href="#" class="text-white-50 me-3 text-decoration-none">Términos y Condiciones</a>
+                    <a href="#" class="text-white-50 text-decoration-none">Política de Privacidad</a>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Bootstrap JavaScript Libraries -->
+    <script src="https://cdn.jsdelivr.net/npm/@popperjs/core@2.11.8/dist/umd/popper.min.js" integrity="sha384-I7E8VVD/ismYTF4hNIPjVp/Zjvgyol6VFvRkX/vR+Vc4jQkC+hVqc2pM8ODewa9r" crossorigin="anonymous"></script>
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.min.js" integrity="sha384-BBtl+eGJRgqQAUMxJ7pMwbEyER4l1g+O15P+16Ep7Q9Q+zqX6gSbd85u4mG4QzX+" crossorigin="anonymous"></script>
+
+    <script>
+        // CARRITO 
+        class CarritoManager {
+            constructor() {
+                this.carrito = [];
+                this.carritoKey = 'autogadget_carrito';
+                this.contadorKey = 'autogadget_carrito_contador';
+                this.init();
+            }
+            
+            init() {
+                this.cargarCarrito();
+                this.actualizarContador();
+            }
+            
+            cargarCarrito() {
+                try {
+                    const carritoGuardado = localStorage.getItem(this.carritoKey);
+                    if (carritoGuardado) {
+                        this.carrito = JSON.parse(carritoGuardado);
+                    } else {
+                        this.carrito = [];
+                        this.guardarCarrito();
+                    }
+                } catch (error) {
+                    console.error('Error al cargar el carrito:', error);
+                    this.carrito = [];
+                    this.guardarCarrito();
+                }
+            }
+            
+            guardarCarrito() {
+                try {
+                    localStorage.setItem(this.carritoKey, JSON.stringify(this.carrito));
+                    this.actualizarContador();
+                } catch (error) {
+                    console.error('Error al guardar el carrito:', error);
+                }
+            }
+            
+            // Actualizar el contador visual del carrito
+            actualizarContador() {
+                const totalItems = this.obtenerTotalItems();
+                const cartBadge = document.getElementById('cart-count-header');
+                
+                if (cartBadge) {
+                    cartBadge.textContent = totalItems;
+                    if (totalItems > 0) {
+                        cartBadge.style.display = 'flex';
+                    } else {
+                        cartBadge.style.display = 'none';
+                    }
+                }
+                
+                try {
+                    localStorage.setItem(this.contadorKey, totalItems.toString());
+                } catch (error) {
+                    console.error('Error al guardar contador:', error);
+                }
+            }
+            
+            obtenerTotalItems() {
+                return this.carrito.reduce((total, producto) => total + (producto.cantidad || 1), 0);
+            }
+            
+            agregarProducto(producto) {
+                const productoExistente = this.carrito.find(item => item.id === producto.id);
+                
+                if (productoExistente) {
+                    productoExistente.cantidad += producto.cantidad || 1;
+                } else {
+                    this.carrito.push({
+                        ...producto,
+                        cantidad: producto.cantidad || 1
+                    });
+                }
+                
+                this.guardarCarrito();
+                this.mostrarNotificacion(`¡${producto.nombre} agregado al carrito!`, 'success');
+            }
+            
+            // Mostrar notificación
+            mostrarNotificacion(message, type = 'info') {
+                document.querySelectorAll('.custom-notification').forEach(alert => {
+                    alert.remove();
+                });
+                
+                // Crear notificación
+                const notification = document.createElement('div');
+                notification.className = `alert alert-${type} custom-notification position-fixed`;
+                notification.style.cssText = `
+                    top: 80px;
+                    right: 20px;
+                    z-index: 1050;
+                    min-width: 300px;
+                    max-width: 400px;
+                    box-shadow: 0 5px 15px rgba(0,0,0,0.2);
+                    animation: slideInRight 0.3s ease-out;
+                    border-radius: 10px;
+                    border: none;
+                `;
+                
+                // Icono 
+                let icon = 'fa-info-circle';
+                let title = 'Información';
+                let bgColor = '#17a2b8';
+                
+                if (type === 'success') {
+                    icon = 'fa-check-circle';
+                    title = '¡Éxito!';
+                    bgColor = '#28a745';
+                } else if (type === 'warning') {
+                    icon = 'fa-exclamation-triangle';
+                    title = 'Advertencia';
+                    bgColor = '#ffc107';
+                } else if (type === 'danger') {
+                    icon = 'fa-times-circle';
+                    title = 'Error';
+                    bgColor = '#dc3545';
+                }
+                
+                notification.innerHTML = `
+                    <div class="d-flex align-items-center">
+                        <i class="fas ${icon} me-3 fs-4" style="color: ${bgColor};"></i>
+                        <div style="flex: 1;">
+                            <strong>${title}</strong>
+                            <div class="small mt-1">${message}</div>
+                        </div>
+                        <button type="button" class="btn-close ms-3" onclick="this.parentElement.parentElement.remove()"></button>
+                    </div>
+                `;
+                
+                document.body.appendChild(notification);
+                
+                // Auto-remover después de 3 segundos
+                setTimeout(() => {
+                    if (notification.parentNode) {
+                        notification.style.animation = 'slideOutRight 0.3s ease-out';
+                        setTimeout(() => {
+                            if (notification.parentNode) {
+                                notification.remove();
+                            }
+                        }, 300);
+                    }
+                }, 3000);
+            }
+            
+            // Configurar botones de agregar al carrito
+            configurarBotonesAgregar() {
+                document.querySelectorAll('.agregar-carrito').forEach(boton => {
+                    boton.addEventListener('click', (e) => {
+                        e.preventDefault();
+                        e.stopPropagation();
+                        
+                        const id = boton.getAttribute('data-id');
+                        const nombre = boton.getAttribute('data-nombre');
+                        const precio = parseFloat(boton.getAttribute('data-precio'));
+                        
+                        const producto = {
+                            id: id,
+                            nombre: nombre,
+                            precio: precio,
+                            cantidad: 1
+                        };
+                        
+                        this.agregarProducto(producto);
+                        
+                        const htmlOriginal = boton.innerHTML;
+                        boton.innerHTML = '<i class="fas fa-check me-1"></i> Agregado';
+                        boton.classList.remove('btn-outline-warning');
+                        boton.classList.add('btn-success');
+                        
+                        setTimeout(() => {
+                            boton.innerHTML = htmlOriginal;
+                            boton.classList.remove('btn-success');
+                            boton.classList.add('btn-outline-warning');
+                        }, 2000);
+                    });
+                });
+            }
+        }
+        
+        const carritoManager = new CarritoManager();
+        
+        // Elementos del modal flotante
+        const registroBtn = document.getElementById('registroHoverBtn');
+        const hoverModal = document.getElementById('hoverModal');
+        const closeHoverModal = document.getElementById('closeHoverModal');
+        const hoverModalContainer = document.querySelector('.hover-modal-container');
+        
+        let hoverTimeout;
+        let modalHover = false;
+        
+        function toggleModal() {
+            if (hoverModal.classList.contains('show')) {
+                hoverModal.classList.remove('show');
+            } else {
+                hoverModal.classList.add('show');
+            }
+        }
+        
+        if (registroBtn) {
+            registroBtn.addEventListener('mouseenter', function() {
+                if (window.innerWidth > 768) {
+                    clearTimeout(hoverTimeout);
+                    hoverModal.classList.add('show');
+                }
+            });
+            
+            registroBtn.addEventListener('mouseleave', function() {
+                if (window.innerWidth > 768) {
+                    if (!modalHover) {
+                        hoverTimeout = setTimeout(() => {
+                            hoverModal.classList.remove('show');
+                        }, 300);
+                    }
+                }
+            });
+            
+            registroBtn.addEventListener('click', function(e) {
+                if (window.innerWidth <= 768) {
+                    e.preventDefault();
+                    e.stopPropagation();
+                    toggleModal();
+                }
+            });
+        }
+        
+        if (hoverModal) {
+            hoverModal.addEventListener('mouseenter', function() {
+                if (window.innerWidth > 768) {
+                    modalHover = true;
+                    clearTimeout(hoverTimeout);
+                    hoverModal.classList.add('show');
+                }
+            });
+            
+            hoverModal.addEventListener('mouseleave', function() {
+                if (window.innerWidth > 768) {
+                    modalHover = false;
+                    hoverTimeout = setTimeout(() => {
+                        hoverModal.classList.remove('show');
+                    }, 300);
+                }
+            });
+        }
+        
+        if (closeHoverModal) {
+            closeHoverModal.addEventListener('click', function() {
+                hoverModal.classList.remove('show');
+            });
+        }
+        
+        document.addEventListener('click', function(e) {
+            if (window.innerWidth <= 768) {
+                if (hoverModalContainer && !hoverModalContainer.contains(e.target) && 
+                    hoverModal.classList.contains('show')) {
+                    hoverModal.classList.remove('show');
+                }
+            }
+        });
+        
+        // Login
+        const togglePasswordBtn = document.getElementById('togglePassword');
+        if (togglePasswordBtn) {
+            togglePasswordBtn.addEventListener('click', function() {
+                const passwordInput = document.getElementById('clave');
+                const type = passwordInput.getAttribute('type') === 'password' ? 'text' : 'password';
+                passwordInput.setAttribute('type', type);
+                this.querySelector('i').classList.toggle('bi-eye');
+                this.querySelector('i').classList.toggle('bi-eye-slash');
+            });
+        }
+        
+        const loginForm = document.getElementById('loginForm');
+        if (loginForm) {
+            loginForm.addEventListener('submit', function(e) {
+                e.preventDefault();
+                carritoManager.mostrarNotificacion('Inicio de sesión exitoso. Redirigiendo...', 'success');
+                
+                setTimeout(() => {
+                    window.location.href = 'perfil.html';
+                }, 1500);
+            });
+        }
+        
+        // Filtros
+        const aplicarFiltrosBtn = document.getElementById('aplicarFiltros');
+        const limpiarFiltrosBtn = document.getElementById('limpiarFiltros');
+        
+        if (aplicarFiltrosBtn) {
+            aplicarFiltrosBtn.addEventListener('click', function() {
+                const filtrosSeleccionados = [];
+                document.querySelectorAll('.filter-option input:checked').forEach(checkbox => {
+                    filtrosSeleccionados.push(checkbox.id);
+                });
+                
+                if (filtrosSeleccionados.length === 0) {
+                    carritoManager.mostrarNotificacion('Por favor, selecciona al menos un filtro', 'warning');
+                    return;
+                }
+                
+                carritoManager.mostrarNotificacion(`Filtros aplicados: ${filtrosSeleccionados.length} seleccionados`, 'success');
+            });
+        }
+        
+        if (limpiarFiltrosBtn) {
+            limpiarFiltrosBtn.addEventListener('click', function() {
+                document.querySelectorAll('.filter-option input').forEach(checkbox => {
+                    checkbox.checked = false;
+                });
+                
+                const pantallas = document.getElementById('pantallas');
+                if (pantallas) pantallas.checked = true;
+                
+                carritoManager.mostrarNotificacion('Filtros limpiados', 'info');
+            });
+        }
+        
+        // Newsletter
+        function setupNewsletterForm() {
+            const newsletterForm = document.getElementById('newsletterForm');
+            if (newsletterForm) {
+                newsletterForm.addEventListener('submit', function(e) {
+                    e.preventDefault();
+                    
+                    const email = this.querySelector('input[type="email"]').value.trim();
+                    
+                    if (!email) {
+                        carritoManager.mostrarNotificacion('Por favor, ingresa tu correo electrónico', 'warning');
+                        return;
+                    }
+                    
+                    const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+                    if (!emailRegex.test(email)) {
+                        carritoManager.mostrarNotificacion('Por favor, ingresa un correo electrónico válido', 'warning');
+                        return;
+                    }
+                    
+                    carritoManager.mostrarNotificacion('Procesando tu suscripción...', 'info');
+                    
+                    setTimeout(() => {
+                        carritoManager.mostrarNotificacion('¡Gracias por suscribirte! Te hemos enviado un correo de confirmación.', 'success');
+                        newsletterForm.reset();
+                    }, 1500);
+                });
+            }
+        }
+        
+        // Inicializar
+        function init() {
+            carritoManager.configurarBotonesAgregar();
+            
+            setupNewsletterForm();
+            
+            const searchForm = document.querySelector('.navbar-search-form');
+            if (searchForm) {
+                searchForm.addEventListener('submit', function(e) {
+                    e.preventDefault();
+                    const searchTerm = this.querySelector('input[type="search"]').value.trim();
+                    
+                    if (searchTerm) {
+                        carritoManager.mostrarNotificacion(`Buscando electrónicos: "${searchTerm}"`, 'info');
+                    }
+                });
+            }
+            
+            console.log('Página de electrónicos inicializada correctamente');
+            console.log('Productos en carrito:', carritoManager.obtenerTotalItems());
+        }
+        
+        if (document.readyState === 'loading') {
+            document.addEventListener('DOMContentLoaded', init);
+        } else {
+            init();
+        }
+        
+        // Manejar tecla Escape para cerrar modales
+        document.addEventListener('keydown', function(e) {
+            if (e.key === 'Escape') {
+                if (hoverModal && hoverModal.classList.contains('show')) {
+                    hoverModal.classList.remove('show');
+                }
+            }
+        });
+        
+        // Añadir estilos para animaciones
+        const style = document.createElement('style');
+        style.textContent = `
+            @keyframes slideInRight {
+                from { transform: translateX(100%); opacity: 0; }
+                to { transform: translateX(0); opacity: 1; }
+            }
+            @keyframes slideOutRight {
+                from { transform: translateX(0); opacity: 1; }
+                to { transform: translateX(100%); opacity: 0; }
+            }
+        `;
+        document.head.appendChild(style);
+    </script>
+</body>
+</html>

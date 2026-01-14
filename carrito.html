@@ -1,0 +1,646 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Carrito de Compras - AutoGadget</title>
+    <!-- Bootstrap CSS v5.2.1 -->
+    <link
+        href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css"
+        rel="stylesheet"
+        integrity="sha384-T3c6CoIi6uLrA9TneNEoa7RxnatzjcDSCmG1MXxSR1GAsXEV/Dwwykc2MPK8M2HN"
+        crossorigin="anonymous"
+    />
+    <!-- Font Awesome 6 -->
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="styles.css">
+
+</head>
+<body>
+    <!-- Header Modificado - Más Separado -->
+    <nav class="navbar navbar-expand-lg navbar-dark">
+        <div class="container">
+            <a class="navbar-brand" href="index.html">
+                <i class="fas fa-car me-2"></i>AutoGadget
+            </a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarCarrito">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarCarrito">
+                <ul class="navbar-nav me-auto">
+                    <li class="nav-item"><a class="nav-link" href="index.html">Inicio</a></li>
+                    <li class="nav-item"><a class="nav-link" href="productos.html">Productos</a></li>
+                    <li class="nav-item"><a class="nav-link" href="categorias.html">Categorías</a></li>
+                    <li class="nav-item"><a class="nav-link" href="marcas.html">Marcas</a></li>
+                </ul>
+                <div class="header-buttons">
+                    <a href="index.html" class="btn btn-outline-light me-2">
+                        <i class="fas fa-arrow-left me-1"></i> Seguir Comprando
+                    </a>
+                    <a href="carrito.html" class="btn btn-warning position-relative">
+                        <i class="fas fa-shopping-cart"></i>
+                        <span class="cart-badge-header" id="cart-count-header-carrito">0</span>
+                    </a>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <div class="container py-5">
+        <h1 class="section-title">Tu Carrito de Compras</h1>
+        
+        <div class="row">
+            <!-- Productos  -->
+            <div class="col-lg-8 mb-4">
+                <div id="cart-items-container">
+                </div>
+            
+                <!-- Mensaje-->
+                <div class="empty-cart" id="empty-cart-message" style="display: none;">
+                    <div class="empty-cart-icon">
+                        <i class="fas fa-shopping-cart"></i>
+                    </div>
+                    <h3>Tu carrito está vacío</h3>
+                    <p>Agrega productos desde cualquier página y aparecerán aquí</p>
+                    <a href="productos.html" class="continue-shopping-btn">
+                        <i class="fas fa-store me-2"></i>Ver Productos
+                    </a>
+                </div>
+            </div>
+            
+            <!-- Pedido -->
+            <div class="col-lg-4">
+                <div class="order-summary">
+                    <h3 class="summary-title">Resumen del Pedido</h3>
+                
+                    <div class="summary-row">
+                        <span>Subtotal</span>
+                        <span id="subtotal">$0.00</span>
+                    </div>
+                    <div class="summary-row">
+                        <span>Envío</span>
+                        <span id="shipping">$0.00</span>
+                    </div>
+                    <div class="summary-row">
+                        <span>Descuento</span>
+                        <span id="discount">$0.00</span>
+                    </div>
+                    <div class="summary-row total">
+                        <span>Total</span>
+                        <span id="total">$0.00</span>
+                    </div>
+                    
+                    <!-- Métodos de pago -->
+                    <div class="payment-methods">
+                        <h4 class="payment-title">Métodos de Pago</h4>
+                        <div class="payment-options">
+                            <div class="payment-option selected" data-method="tarjeta">
+                                <i class="fas fa-credit-card payment-icon"></i>
+                                <span class="payment-name">Tarjeta</span>
+                            </div>
+                            <div class="payment-option" data-method="paypal">
+                                <i class="fab fa-paypal payment-icon"></i>
+                                <span class="payment-name">PayPal</span>
+                            </div>
+                            <div class="payment-option" data-method="efectivo">
+                                <i class="fas fa-money-bill-wave payment-icon"></i>
+                                <span class="payment-name">Efectivo</span>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <button class="checkout-btn" id="checkout-btn" disabled>
+                        <i class="fas fa-lock me-2"></i>Proceder al Pago
+                    </button>
+                    
+                    <div class="mt-3 text-center">
+                        <button class="btn btn-outline-danger btn-sm" id="vaciar-carrito-btn">
+                            <i class="fas fa-trash me-1"></i>Vaciar Carrito
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="row">
+                <div class="col-md-6">
+                    <h5>AutoGadget</h5>
+                    <p>Tu tienda de confianza para autopartes y accesorios automotrices.</p>
+                </div>
+                <div class="col-md-6 text-md-end">
+                    <p>&copy; 2024 AutoGadget. Todos los derechos reservados.</p>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Bootstrap JavaScript Libraries -->
+    <script 
+        src="https://cdn.jsdelivr.net/npm/@popperjs/core@2.11.8/dist/umd/popper.min.js" 
+        integrity="sha384-I7E8VVD/ismYTF4hNIPjVp/Zjvgyol6VFvRkX/vR+Vc4jQkC+hVqc2pM8ODewa9r" 
+        crossorigin="anonymous">
+    </script>
+    <script 
+        src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.min.js" 
+        integrity="sha384-BBtl+eGJRgqQAUMxJ7pMwbEyER4l1g+O15P+16Ep7Q9Q+zqX6gSbd85u4mG4QzX+" 
+        crossorigin="anonymous">
+    </script>
+
+    <script>
+        // Imágenes de productos
+        const imagenesProductos = {
+            "Kit de Herramientas Profesional": "Kit de Herramientas Profesional",
+            "Aceite Sintético 5W-30": "Aceite Sintético 5W-30",
+            "Batería 12V 70Ah": "Batería 12V 70Ah",
+            "Filtro de Aire Premium": "Filtro de Aire Premium",
+            "Pastillas de Freno Premium": "Pastillas de Freno Premium",
+            "Bujías de Iridio": "Bujías de Iridio",
+            "Amortiguadores Premium": "Amortiguadores Premium",
+            "Neumáticos All Season": "Neumáticos All Season",
+
+            // Página 2
+            "Llave de Tuercas 1/2'": "Llave de Tuercas 12",
+            "Refrigerante Concentrado": "Refrigerante Concentrado",
+            "Alternador 12V 140A": "Alternador 12V 140A",
+            "Aceite para Caja Automática": "Aceite para Caja Automática",
+            "Discos de Freno Ventilados": "Discos de Freno Ventilados",
+            "Correa de Distribución Kit": "Correa de Distribución Kit",
+            "Kit de Suspensión Completo": "Kit de Suspensión Completo",
+            "Rin de Aleación 17": "Rin de Aleación 17",
+
+            // Página 3
+            "Compresor de Aire 50L": "Compresor de Aire 50L",
+            "Grasa Multipropósito": "Grasa Multipropósito",
+            "Motor de Arranque 12V": "Motor de Arranque 12V",
+            "Filtro de Aceite Premium": "Filtro de Aceite Premium",
+            "Líquido de Frenos DOT 4": "Líquido de Frenos DOT 4",
+            "Bomba de Agua": "Bomba de Agua",
+            "Barra Estabilizadora": "Barra Estabilizadora",
+            "Kit de Reparación de Llantas": "Kit de Reparación de Llantas",
+
+            // Imágenes de categoría
+            "Herramientas": "Herramientas",
+            "Lubricantes": "Lubricantes",
+            "Eléctricos": "Eléctricos",
+            "Filtros": "Filtros",
+            "Frenos": "Frenos",
+            "Motor": "Motor",
+            "Suspensión": "Suspensión",
+            "Llantas": "Llantas",
+            "Llave de Impacto 1/2''" : "Llave de Impacto 12",
+            "Juego de Llaves Tubulares" : "Juego de Llaves Tubulares",
+            "Multímetro Digital Profesional" : "Multímetro Digital Profesional",
+            "Set de Destornilladores Profesionales" : "Set de Destornilladores Profesionales",
+            "Aceite 10W-40 Semi-Sintético" : "Aceite 10W-40 Semi-Sintético",
+            "Aceite 15W-40 Mineral" : "Aceite 15W-40 Mineral",
+            "Grasa Multiusos" : "Grasa Multiusos",
+            "Aceite 20W-50 para Alto Kilometraje" : "Aceite 20W-50 para Alto Kilometraje",
+            "Kit de Herramientas 150 Piezas" : "Kit de Herramientas 150 Piezas",
+            "Gato Hidráulico 3 Toneladas" : "Gato Hidráulico 3 Toneladas",
+            "Pantalla Multimedia 10.1'' Android" : "Pantalla Multimedia 10.1 Android.webp",
+            "Sistema de Audio Premium 1200W" : "Sistema de Audio Premium 1200W",
+            "Sistema de Audio Premium 1200W" : "Sistema de Audio Premium 1200W" ,
+            "Navegador GPS 7'' con Pantalla Táctil" : "Navegador GPS 7 con Pantalla Táctil",
+            "Cámara de Reversa HD con Sensores": "Cámara de Reversa HD con Sensores",
+            "Cargador Inalámbrico + USB C": "Cargador Inalámbrico + USB C",
+            "Scanner OBD2 Bluetooth Profesional" : "Scanner OBD2 Bluetooth Profesional",
+            "Llantas Deportivas 18'' Aleación" :"Llantas Deportivas 18' Aleación",
+            "Rines Cromados 20'' para SUV" : "Rines Cromados 20' para SUV",
+            "Llantas Forjadas 19'' Performance" : "Llantas Forjadas 19' Performance",
+            "Llantas Off-Road 17'' Aleación Negra" : "Llantas Off-Road 17' Aleación Negra",
+            "Llantas Tuning 16'' Multirrayos" : "Llantas Tuning 16' Multirrayos",
+            "Rines de Acero 15'' con Tapones" : "Rines de Acero 15' con Tapones",
+            "Filtro de Aceite Premium Alta Eficiencia" : "Filtro de Aceite Premiumm",
+            "Filtro de Aire de Alta Flujo" : "Filtro de Aire de Alta Flujo",
+            "Filtro de Combustible Premium" : "Filtro de Combustible Premium",
+            "Filtro de Habitáculo con Carbón Activado" : "Filtro de Habitáculo con Carbón Activado",
+            "Kit Completo de Filtros (3 piezas)" : "Kit Completo de Filtros (3 piezas)",
+            "Batería de Automóvil 12V 60Ah - Mantenimiento Libre" : "Batería de Automóvil 12V 60Ah",
+            "Kit de Herramientas Profesionales 150 Piezas" : "Kit de Herramientas 150 Piezas",
+            "Aceite de Motor Sintético 5W-30 Premium 5 Litros" : "Aceite de Motor Sintético 5W-30 5L"
+        };
+
+        // Función para obtener la imagen del producto
+        function obtenerImagenProducto(producto) {
+            // Primero intenta obtener la imagen específica del producto
+            if (producto.imagen && producto.imagen !== '') {
+                return producto.imagen;
+            }
+            
+            // Si no hay imagen específica
+            if (imagenesProductos[producto.nombre]) {
+                return imagenesProductos[producto.nombre];
+            }
+            
+            // Si no encuentra por nombre, busca por categoría
+            if (producto.categoria && imagenesProductos[producto.categoria]) {
+                return imagenesProductos[producto.categoria];
+            }
+            
+            // Si no hay nada, usa una imagen por defecto
+            return "https://via.placeholder.com/120x120/ecf0f1/2c3e50?text=" + encodeURIComponent(producto.nombre.substring(0, 20));
+        }
+
+        // Carrito
+        class CarritoManagerCarrito {
+            constructor() {
+                this.carrito = [];
+                this.carritoKey = 'autogadget_carrito';
+                this.contadorKey = 'autogadget_carrito_contador';
+                this.metodoPago = 'tarjeta';
+                this.init();
+            }
+            
+            init() {
+                this.cargarCarrito();
+                this.actualizarContador();
+                this.renderizarCarrito();
+                this.configurarEventListeners();
+            }
+            
+            cargarCarrito() {
+                try {
+                    const carritoGuardado = localStorage.getItem(this.carritoKey);
+                    if (carritoGuardado) {
+                        this.carrito = JSON.parse(carritoGuardado);
+                    } else {
+                        this.carrito = [];
+                        this.guardarCarrito();
+                    }
+                } catch (error) {
+                    console.error('Error al cargar el carrito:', error);
+                    this.carrito = [];
+                    this.guardarCarrito();
+                }
+            }
+            
+            guardarCarrito() {
+                try {
+                    localStorage.setItem(this.carritoKey, JSON.stringify(this.carrito));
+                    this.actualizarContador();
+                } catch (error) {
+                    console.error('Error al guardar el carrito:', error);
+                }
+            }
+            
+            actualizarContador() {
+                const totalItems = this.obtenerTotalItems();
+                const cartBadge = document.getElementById('cart-count-header-carrito');
+                
+                if (cartBadge) {
+                    cartBadge.textContent = totalItems;
+                    if (totalItems > 0) {
+                        cartBadge.style.display = 'flex';
+                    } else {
+                        cartBadge.style.display = 'none';
+                    }
+                }
+                
+                try {
+                    localStorage.setItem(this.contadorKey, totalItems.toString());
+                } catch (error) {
+                    console.error('Error al guardar contador:', error);
+                }
+            }
+            
+            obtenerTotalItems() {
+                return this.carrito.reduce((total, producto) => total + (producto.cantidad || 1), 0);
+            }
+            
+            actualizarCantidad(productoId, nuevaCantidad) {
+                const productoIndex = this.carrito.findIndex(item => item.id === productoId);
+                if (productoIndex >= 0 && nuevaCantidad > 0) {
+                    this.carrito[productoIndex].cantidad = nuevaCantidad;
+                    this.guardarCarrito();
+                    this.renderizarCarrito();
+                    this.mostrarNotificacion('Cantidad actualizada', 'success');
+                    return true;
+                } else if (productoIndex >= 0 && nuevaCantidad <= 0) {
+                    this.eliminarProducto(productoId);
+                }
+                return false;
+            }
+            
+            eliminarProducto(productoId) {
+                const productoIndex = this.carrito.findIndex(item => item.id === productoId);
+                if (productoIndex >= 0) {
+                    const productoNombre = this.carrito[productoIndex].nombre;
+                    this.carrito.splice(productoIndex, 1);
+                    this.guardarCarrito();
+                    this.renderizarCarrito();
+                    this.mostrarNotificacion(`${productoNombre} eliminado del carrito`, 'info');
+                    return true;
+                }
+                return false;
+            }
+            
+            vaciarCarrito() {
+                this.carrito = [];
+                this.guardarCarrito();
+                this.renderizarCarrito();
+                this.mostrarNotificacion('Carrito vaciado correctamente', 'info');
+            }
+            
+            calcularTotales() {
+                const subtotal = this.carrito.reduce((total, producto) => {
+                    return total + (parseFloat(producto.precio) * (producto.cantidad || 1));
+                }, 0);
+                
+                const envio = subtotal > 100 ? 0 : 9.99;
+                
+                const descuento = subtotal > 150 ? subtotal * 0.05 : 0;
+                
+                const total = subtotal + envio - descuento;
+                
+                return {
+                    subtotal: subtotal.toFixed(2),
+                    envio: envio.toFixed(2),
+                    descuento: descuento.toFixed(2),
+                    total: total.toFixed(2)
+                };
+            }
+            
+            renderizarCarrito() {
+                const contenedorItems = document.getElementById('cart-items-container');
+                const mensajeVacio = document.getElementById('empty-cart-message');
+                const botonPago = document.getElementById('checkout-btn');
+                
+                this.actualizarContador();
+                
+                if (this.carrito.length === 0) {
+                    contenedorItems.innerHTML = '';
+                    contenedorItems.style.display = 'none';
+                    mensajeVacio.style.display = 'block';
+                    botonPago.disabled = true;
+                    
+                    document.getElementById('subtotal').textContent = '$0.00';
+                    document.getElementById('shipping').textContent = '$0.00';
+                    document.getElementById('discount').textContent = '$0.00';
+                    document.getElementById('total').textContent = '$0.00';
+                    return;
+                }
+                
+                contenedorItems.style.display = 'block';
+                mensajeVacio.style.display = 'none';
+                botonPago.disabled = false;
+                
+                let htmlItems = '';
+                this.carrito.forEach(producto => {
+                    const precioTotal = (parseFloat(producto.precio) * (producto.cantidad || 1)).toFixed(2);
+                    const imagenProducto = obtenerImagenProducto(producto);
+                    
+                    htmlItems += `
+                        <div class="cart-item">
+                            <div class="row align-items-center">
+                                <div class="col-md-2 col-4">
+                                    <img src="${imagenProducto}" 
+                                         alt="${producto.nombre}" 
+                                         class="product-img-cart">
+                                </div>
+                                <div class="col-md-5 col-8">
+                                    <h4 class="product-title-cart">${producto.nombre}</h4>
+                                    <p class="product-price-cart">$${parseFloat(producto.precio).toFixed(2)}</p>
+                                    <small class="text-muted">${producto.categoria || ''} ${producto.marca ? '• ' + producto.marca : ''}</small>
+                                </div>
+                                <div class="col-md-3 col-8 mt-md-0 mt-3">
+                                    <div class="quantity-controls">
+                                        <button class="quantity-btn decrease" data-id="${producto.id}">-</button>
+                                        <span class="quantity-display">${producto.cantidad || 1}</span>
+                                        <button class="quantity-btn increase" data-id="${producto.id}">+</button>
+                                    </div>
+                                    <div class="mt-2 small text-center">
+                                        <strong>Total: $${precioTotal}</strong>
+                                    </div>
+                                </div>
+                                <div class="col-md-2 col-4 text-end mt-md-0 mt-3">
+                                    <button class="remove-item-btn" data-id="${producto.id}">
+                                        <i class="fas fa-trash me-1"></i> Eliminar
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+                    `;
+                });
+                
+                contenedorItems.innerHTML = htmlItems;
+                
+                const totales = this.calcularTotales();
+                document.getElementById('subtotal').textContent = `$${totales.subtotal}`;
+                document.getElementById('shipping').textContent = totales.envio === '0.00' ? 'Gratis' : `$${totales.envio}`;
+                document.getElementById('discount').textContent = totales.descuento === '0.00' ? '$0.00' : `-$${totales.descuento}`;
+                document.getElementById('total').textContent = `$${totales.total}`;
+            }
+            
+            // Mostrar notificación
+            mostrarNotificacion(message, type = 'info') {
+                document.querySelectorAll('.notificacion-carrito').forEach(alert => {
+                    alert.remove();
+                });
+                
+                const notification = document.createElement('div');
+                notification.className = `notificacion-carrito alert alert-${type} position-fixed`;
+                notification.style.cssText = `
+                    top: 80px;
+                    right: 20px;
+                    z-index: 1050;
+                    min-width: 300px;
+                    max-width: 400px;
+                    box-shadow: 0 5px 15px rgba(0,0,0,0.2);
+                    animation: slideInRight 0.3s ease-out;
+                    border-radius: 10px;
+                    border: none;
+                `;
+                
+                // Icono 
+                let icon = 'fa-info-circle';
+                let title = 'Información';
+                let bgColor = '#17a2b8';
+                
+                if (type === 'success') {
+                    icon = 'fa-check-circle';
+                    title = '¡Éxito!';
+                    bgColor = '#28a745';
+                } else if (type === 'warning') {
+                    icon = 'fa-exclamation-triangle';
+                    title = 'Advertencia';
+                    bgColor = '#ffc107';
+                } else if (type === 'danger') {
+                    icon = 'fa-times-circle';
+                    title = 'Error';
+                    bgColor = '#dc3545';
+                }
+                
+                notification.innerHTML = `
+                    <div class="d-flex align-items-center">
+                        <i class="fas ${icon} me-3 fs-4" style="color: ${bgColor};"></i>
+                        <div style="flex: 1;">
+                            <strong>${title}</strong>
+                            <div class="small mt-1">${message}</div>
+                        </div>
+                        <button type="button" class="btn-close ms-3" onclick="this.parentElement.parentElement.remove()"></button>
+                    </div>
+                `;
+                
+                document.body.appendChild(notification);
+                
+                setTimeout(() => {
+                    if (notification.parentNode) {
+                        notification.style.animation = 'slideOutRight 0.3s ease-out';
+                        setTimeout(() => {
+                            if (notification.parentNode) {
+                                notification.remove();
+                            }
+                        }, 300);
+                    }
+                }, 3000);
+            }
+            
+            // Configurar 
+            configurarEventListeners() {
+                document.addEventListener('click', (e) => {
+                    const idProducto = e.target.closest('button')?.getAttribute('data-id');
+                    
+                    if (e.target.closest('.decrease') || e.target.closest('.decrease i')) {
+                        const producto = this.carrito.find(item => item.id === idProducto);
+                        if (producto) {
+                            this.actualizarCantidad(idProducto, (producto.cantidad || 1) - 1);
+                        }
+                    }
+                    
+                    if (e.target.closest('.increase') || e.target.closest('.increase i')) {
+                        const producto = this.carrito.find(item => item.id === idProducto);
+                        if (producto) {
+                            this.actualizarCantidad(idProducto, (producto.cantidad || 1) + 1);
+                        }
+                    }
+                    
+                    if (e.target.closest('.remove-item-btn') || e.target.closest('.remove-item-btn i')) {
+                        this.eliminarProducto(idProducto);
+                    }
+                });
+                
+                // Métodos de pago
+                document.querySelectorAll('.payment-option').forEach(opcion => {
+                    opcion.addEventListener('click', (e) => {
+                        document.querySelectorAll('.payment-option').forEach(opt => {
+                            opt.classList.remove('selected');
+                        });
+                        
+                        e.currentTarget.classList.add('selected');
+                        this.metodoPago = e.currentTarget.getAttribute('data-method');
+                        this.mostrarNotificacion(`Método de pago seleccionado: ${e.currentTarget.querySelector('.payment-name').textContent}`, 'info');
+                    });
+                });
+                
+                // Botón de pago
+                document.getElementById('checkout-btn').addEventListener('click', () => {
+                    if (this.carrito.length === 0) return;
+                    
+                    const total = document.getElementById('total').textContent;
+                    const metodoPagoTexto = document.querySelector('.payment-option.selected .payment-name').textContent;
+                    
+                    // Mostrar resumen de compra
+                    let resumen = 'Resumen de tu compra:\n\n';
+                    this.carrito.forEach(producto => {
+                        resumen += `• ${producto.nombre} (x${producto.cantidad || 1}) - $${(parseFloat(producto.precio) * (producto.cantidad || 1)).toFixed(2)}\n`;
+                    });
+                    
+                    resumen += `\nSubtotal: $${this.calcularTotales().subtotal}`;
+                    resumen += `\nEnvía${this.calcularTotales().envio === '0.00' ? ' (Gratis)' : ': $' + this.calcularTotales().envio}`;
+                    resumen += `\nDescuento: -$${this.calcularTotales().descuento}`;
+                    resumen += `\nTotal: ${total}`;
+                    resumen += `\n\nMétodo de pago: ${metodoPagoTexto}`;
+                    resumen += `\n\n¿Confirmar compra?`;
+                    
+                    if (confirm(resumen)) {
+                        this.mostrarNotificacion('Procesando tu compra...', 'info');
+                        
+                        setTimeout(() => {
+                            this.mostrarNotificacion('¡Compra realizada con éxito!', 'success');
+                            
+                            setTimeout(() => {
+                                this.vaciarCarrito();
+                            }, 2000);
+                        }, 2000);
+                    }
+                });
+                
+                // Botón vaciar carrito
+                document.getElementById('vaciar-carrito-btn').addEventListener('click', () => {
+                    if (this.carrito.length === 0) {
+                        this.mostrarNotificacion('El carrito ya está vacío', 'warning');
+                        return;
+                    }
+                    
+                    if (confirm('¿Estás seguro de que quieres vaciar tu carrito?')) {
+                        this.vaciarCarrito();
+                    }
+                });
+            }
+            
+            sincronizarCarrito() {
+                window.addEventListener('storage', (e) => {
+                    if (e.key === this.carritoKey || e.key === this.contadorKey) {
+                        this.cargarCarrito();
+                        this.renderizarCarrito();
+                    }
+                });
+                
+                window.addEventListener('focus', () => {
+                    this.cargarCarrito();
+                    this.renderizarCarrito();
+                });
+            }
+        }
+
+        // Instancia global del carrito
+        let carritoManagerCarrito;
+
+        function initCarrito() {
+            console.log('Inicializando página de carrito...');
+            
+            carritoManagerCarrito = new CarritoManagerCarrito();
+            
+            carritoManagerCarrito.sincronizarCarrito();
+            
+            verificarYCorregirCarrito();
+            
+            console.log('Página de carrito inicializada correctamente');
+        }
+
+        function verificarYCorregirCarrito() {
+            try {
+                const carritoGuardado = localStorage.getItem('autogadget_carrito');
+                if (carritoGuardado) {
+                    const carrito = JSON.parse(carritoGuardado);
+                    
+                    const carritoCorregido = carrito.map(producto => ({
+                        ...producto,
+                        cantidad: producto.cantidad && producto.cantidad > 0 ? producto.cantidad : 1
+                    })).filter(producto => producto.cantidad > 0); 
+                    
+                    localStorage.setItem('autogadget_carrito', JSON.stringify(carritoCorregido));
+                    
+                    const totalItems = carritoCorregido.reduce((total, prod) => total + (prod.cantidad || 1), 0);
+                    localStorage.setItem('autogadget_carrito_contador', totalItems.toString());
+                    
+                    return carritoCorregido;
+                }
+            } catch (error) {
+                console.error('Error al verificar el carrito:', error);
+                localStorage.removeItem('autogadget_carrito');
+                localStorage.setItem('autogadget_carrito_contador', '0');
+                return [];
+            }
+        }
+
+        document.addEventListener('DOMContentLoaded', initCarrito);
+
+        window.carritoManagerCarrito = carritoManagerCarrito;
+    </script>
+</body>
+</html>
